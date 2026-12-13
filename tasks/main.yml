@@ -1,0 +1,15 @@
+---
+# tasks file for intf_ip_config
+- name: Configure interface
+  cisco.ios.ios_l3_interfaces:
+    config:
+      - name: "{{ intf_name }}"
+        ipv4:
+          - address: "{{ intf_address}}"
+    state: merged
+  register: intf_config
+  notify:
+    - ip change post action
+- name: Print configs
+  ansible.builtin.debug:
+    msg: "{{ intf_config }}"
